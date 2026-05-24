@@ -1,0 +1,791 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Ejercicios Fabian",
+      home: RankingParticipantes(),
+    );
+  }
+}
+
+class AprenderFacil extends StatelessWidget {
+  const AprenderFacil({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Aprende facil lo que prefieras", style: TextStyle(fontSize: 20,  color: Colors.black),),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            Icon(Icons.school, size: 130,color: Colors.amber,),
+            SizedBox(height: 15),
+            Text("Bienvenido a la app que he creado con flutter.", style: TextStyle(fontSize: 15, color: Colors.blueAccent),),
+            SizedBox(height: 15),
+            Text("En esta app estoy practicando flutter pero podras mirar que area prefiers estudiar podras escoger entre las siguientes opciones:", style: TextStyle(fontSize: 15, color: Colors.redAccent), textAlign: TextAlign.center,),
+            SizedBox(height: 15),
+            Row(
+              children: [
+                Expanded(
+                  child: Card(
+                    elevation: 2,
+                    color: Colors.yellowAccent,
+                    child: Column(
+                      children: [
+                        Icon(Icons.code),
+                        SizedBox(height: 5),
+                        Text("Programacion")
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5,),
+                Expanded(
+                  child: Card(
+                    elevation: 2,
+                    color: Colors.blueAccent,
+                    child: Column(
+                      children: [
+                        Icon(Icons.functions),
+                        SizedBox(height: 5),
+                        Text("Matematicas")
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5,),
+                Expanded(
+                  child: Card(
+                    elevation: 2,
+                    color: Colors.redAccent,
+                    child: Column(
+                      children: [
+                        Icon(Icons.palette),
+                        SizedBox(height: 5),
+                        Text("Diseño")
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5,)
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AgendaVisualDelDia extends StatelessWidget {
+  const AgendaVisualDelDia({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold( 
+      body:  SingleChildScrollView(
+        child: Center(
+          child: Container(
+            width: 320,
+            decoration: BoxDecoration(
+              color: Colors.green.shade50,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.green,
+                width: 2  
+              )
+            ),  
+            child: Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Column(
+                children: [
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding:  EdgeInsets.only(bottom: 8.0),
+                          child: Text("7:00 am -- Hora de desayunar:", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("A las 7 en punto el aprendiz tendra que estar desayunando.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.dinner_dining, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Text("8:00 am -- Bloque de Programación / Lógica:",  style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Momento de codificar, repasar estructuras y avanzar en los proyectos de software.",  style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.code, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Text("10:30 am — Pausa Activa / Break:", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Estirar las piernas, tomar agua y descansar la vista de la pantalla.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.coffee, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding:  EdgeInsets.only(bottom: 8.0),
+                          child: Text("11:00 am — Matemáticas o Algoritmia:", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Resolver problemas lógicos o analizar la complejidad de las funciones.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.functions, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Text("01:00 pm — Hora de Almorzar:", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Espacio para recargar energías antes de la jornada de la tarde.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.restaurant, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Text("02:00 pm — Diseño de Interfaces (UI/UX):", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Maquetar vistas, elegir paletas de colores y mejorar la experiencia de usuario.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.palette, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  Card(
+                      elevation: 2,
+                      color: Colors.grey,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(12), 
+                        title: Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Text("04:30 pm — Revisión y Documentación:", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        ),
+                        subtitle: Text("Subir los cambios a Git, documentar el código y planear las tareas del día siguiente.", style: TextStyle(color: Colors.black87),),
+                        trailing: Icon(Icons.assignment_turned_in, color: Colors.black, size: 50),
+                      ),
+                    ),
+                  SizedBox(height: 10),
+                  
+                ],
+              ),
+            ),
+            ),
+          ),
+      ),
+      );
+  }
+}
+
+class NormasDelAmbiente extends StatelessWidget {
+  const NormasDelAmbiente({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title:  Text("Normas del Ambiente", style: TextStyle(fontWeight: FontWeight.bold)),
+        centerTitle: true,
+        backgroundColor: Colors.green, 
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding:  EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+               Text("Convivencia en el Ambiente", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.green),),
+               SizedBox(height: 5),
+               Text("Para garantizar un espacio óptimo de aprendizaje y desarrollo, todos los aprendices debemos cumplir con el siguiente manual de convivencia:", style: TextStyle(fontSize: 14, color: Colors.grey),),
+               SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(10),
+                        title: Icon(Icons.schedule, color: Colors.green, size: 35), 
+                        subtitle: Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Puntualidad", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Llegar a tiempo a las sesiones.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                   SizedBox(width: 10), 
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding:  EdgeInsets.all(10),
+                        title:  Icon(Icons.record_voice_over, color: Colors.green, size: 35),
+                        subtitle:  Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Respeto", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Escuchar la opinión de los demás.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+               SizedBox(height: 10), 
+              Row(
+                children: [
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(10),
+                        title: Icon(Icons.computer, color: Colors.green, size: 35), 
+                        subtitle: Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Equipos", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Cuidar las computadoras y mobiliario.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                   SizedBox(width: 10), 
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding:  EdgeInsets.all(10),
+                        title:  Icon(Icons.clean_hands, color: Colors.green, size: 35),
+                        subtitle:  Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Limpieza", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Mantener el ambiente libre de basura.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+               SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding: EdgeInsets.all(10),
+                        title: Icon(Icons.forum, color: Colors.green, size: 35), 
+                        subtitle: Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Participar", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Aportar ideas en clase activamente.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                   SizedBox(width: 10), 
+                  Expanded(
+                    child: Card(
+                      elevation: 3,
+                      child: ListTile(
+                        contentPadding:  EdgeInsets.all(10),
+                        title:  Icon(Icons.task_alt, color: Colors.green, size: 35),
+                        subtitle:  Column(
+                          children: [
+                            SizedBox(height: 8),
+                            Text("Evidencias", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+                            SizedBox(height: 4),
+                            Text("Subir las tareas en las fechas límite.", textAlign: TextAlign.center, style: TextStyle(fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+               SizedBox(height: 25),
+              Container(
+                width: double.infinity, // Ocupa todo el ancho disponible
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.green.shade50,
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: Colors.green, width: 1.5),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.verified_user, color: Colors.green),
+                        SizedBox(width: 8),
+                        Text("Compromiso del Aprendiz", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green),),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    Text("Yo, como aprendiz en Análisis y Desarrollo de Software, me comprometo a seguir firmemente estas normas para promover un ambiente sano, colaborativo y profesional.", textAlign: TextAlign.center, style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: Colors.black87),),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ResumenDeCompra extends StatelessWidget {
+  const ResumenDeCompra({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Resumen de Compra", style: TextStyle(color: Colors.black)),
+        centerTitle: true,
+        backgroundColor: Colors.white,
+        elevation: 1,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Text("Tienda Virtual Express", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.blue.shade900),),
+              ),
+              SizedBox(height: 20),
+
+              Text("Productos seleccionados", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
+              SizedBox(height: 10),
+              
+              Card(
+                elevation: 2,
+                child: Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: Column(
+                    children: [
+                      // PRODUCTO 1
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween, 
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.check_circle, color: Colors.green, size: 20),
+                              SizedBox(width: 8),
+                              Text("Camiseta", style: TextStyle(fontSize: 15)),
+                            ],
+                          ),
+                          Text("\$45.000", style: TextStyle(fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                      SizedBox(height: 12),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.check_circle, color: Colors.green, size: 20),
+                              SizedBox(width: 8),
+                              Text("Gorra", style: TextStyle(fontSize: 15)),
+                            ],
+                          ),
+                          Text("\$30.000", style: TextStyle(fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                      SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.check_circle, color: Colors.green, size: 20),
+                              SizedBox(width: 8),
+                              Text("Zapatos", style: TextStyle(fontSize: 15)),
+                            ],
+                          ),
+                          Text("\$120.000", style: TextStyle(fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                      
+                    ],
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 20),
+              Text("Totales de operación",style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
+              SizedBox(height: 10),
+
+              Card(
+                elevation: 2,
+                color: Colors.grey.shade50,
+                child: Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Subtotal:", style: TextStyle(color: Colors.grey.shade700)),
+                          Text("\$195.000"),
+                        ],
+                      ),
+                      SizedBox(height: 8),
+                      
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Valor del envío:", style: TextStyle(color: Colors.grey.shade700)),
+                          Text("\$10.000"),
+                        ],
+                      ),
+                      
+                      Divider(height: 20, thickness: 1),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Total a pagar:", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                          Text("\$205.000", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue),),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 25),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.blue, width: 1.5)
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.shopping_bag, color: Colors.blue),
+                    SizedBox(width: 10),
+                    Text("Compra lista para confirmar", style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.blue),),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class RecomendacionesSeguridad extends StatelessWidget {
+  const RecomendacionesSeguridad({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Seguridad Digital", style: TextStyle(color: Colors.white)),
+        centerTitle: true,
+        backgroundColor: Colors.blue.shade800,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              Icon(Icons.shield, size: 100, color: Colors.blue.shade800),
+              SizedBox(height: 10),
+              Text("Protege tu Información", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              SizedBox(height: 10),
+              Text("Sigue estas recomendaciones básicas para mantener tus datos y cuentas seguras mientras navegas por internet:", textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+              SizedBox(height: 20),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.lock, color: Colors.blue, size: 30),
+                  title: Text("Usar contraseñas seguras", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Crea claves largas combinando letras, números y símbolos."),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.vpn_key, color: Colors.blue, size: 30),
+                  title: Text("No compartir claves", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Tus contraseñas son personales y secretas, no se las des a nadie."),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.logout, color: Colors.blue, size: 30),
+                  title: Text("Cerrar sesión en equipos públicos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Asegúrate de salir de tus cuentas si usas computadores ajenos."),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.gpp_bad, color: Colors.blue, size: 30),
+                  title: Text("Verificar enlaces sospechosos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("No hagas clic en links raros que te lleguen por mensaje o correo."),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.security_update_good, color: Colors.blue, size: 30),
+                  title: Text("Activar verificación en dos pasos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Añade una capa extra de protección vinculando tu número de celular."),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.download_for_offline, color: Colors.blue, size: 30),
+                  title: Text("No descargar archivos desconocidos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Evita bajar programas o documentos de páginas web que no sean confiables."),
+                ),
+              ),
+              SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.blue.shade800, width: 1.5)
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.check_circle, color: Colors.blue.shade800),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        "Navega con precaución y cuida tu identidad", 
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.blue.shade800),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class RankingParticipantes extends StatelessWidget {
+  const RankingParticipantes({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Ranking Académico", style: TextStyle(color: Colors.white)),
+        centerTitle: true,
+        backgroundColor: Colors.amber.shade800,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              Icon(Icons.emoji_events, size: 80, color: Colors.amber.shade800),
+              SizedBox(height: 10),
+              Text("Cuadro de Honor", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              SizedBox(height: 5),
+              Text("Resultados de las actividades y talleres de la semana", style: TextStyle(fontSize: 14, color: Colors.grey)),
+              SizedBox(height: 20),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_one, color: Colors.amber, size: 40),
+                  title: Text("Laura -- 95 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Excelente participación en todas las entregas."),
+                  trailing: Icon(Icons.military_tech, color: Colors.amber, size: 35),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_two, color: Colors.grey, size: 40),
+                  title: Text("Camilo -- 90 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Muy buen trabajo en el desarrollo del código."),
+                  trailing: Icon(Icons.military_tech, color: Colors.grey, size: 35),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_3, color: Colors.brown, size: 40),
+                  title: Text("Sofía -- 86 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Buen desempeño en la sustentación del proyecto."),
+                  trailing: Icon(Icons.military_tech, color: Colors.brown, size: 35),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_4, color: Colors.blue, size: 40),
+                  title: Text("Mateo -- 82 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Gran esfuerzo en la resolución de algoritmos."),
+                  trailing: Icon(Icons.star_border, color: Colors.blue),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_5, color: Colors.blue, size: 40),
+                  title: Text("Valentina -- 78 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Cumplió con los requisitos mínimos de la guía."),
+                  trailing: Icon(Icons.star_border, color: Colors.blue),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.looks_6, color: Colors.blue, size: 40),
+                  title: Text("Andrés -- 75 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Buen trabajo en equipo durante el laboratorio."),
+                  trailing: Icon(Icons.star_border, color: Colors.blue),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.arrow_circle_right, color: Colors.blue, size: 40),
+                  title: Text("7. Carlos -- 70 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Debe mejorar los tiempos de entrega pactados."),
+                  trailing: Icon(Icons.star_border, color: Colors.blue),
+                ),
+              ),
+              SizedBox(height: 10),
+              Card(
+                elevation: 2,
+                child: ListTile(
+                  contentPadding: EdgeInsets.all(12),
+                  leading: Icon(Icons.arrow_circle_right, color: Colors.blue, size: 40),
+                  title: Text("8. Paula -- 65 puntos", style: TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text("Falta complementar las evidencias de diseño."),
+                  trailing: Icon(Icons.star_border, color: Colors.blue),
+                ),
+              ),
+              SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.amber.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.amber.shade800, width: 1.5)
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.info, color: Colors.amber.shade800),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text("El ranking se actualiza cada domingo al final del día", style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.amber.shade800)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
